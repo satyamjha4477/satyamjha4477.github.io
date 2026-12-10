@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satyam Kumar Jha | Full-Stack &amp; AI/ML Student Developer</title>
+<meta name="description" content="Portfolio of Satyam Kumar Jha, BTech CSE (AI/ML) student looking for internships.">
+<style>
+/* ---------- Theme: change these colours to restyle the whole site ---------- */
+:root{
+  --bg:#08070f; --panel:#121022; --text:#f4f2ff; --muted:#aaa6c6;
+  --lime:#c8ff3d; --pink:#ff4d9d; --violet:#7c5cff; --cyan:#2ee6d6;
+  --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+.wrap{width:min(1120px,92%);margin:auto}
+section{padding:96px 0;scroll-margin-top:60px}
+
+/* progress bar and navigation */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:20;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--pink))}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(8,7,15,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+.logo{font-weight:900;font-size:1.3rem}.logo span{color:var(--lime)}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:.95rem}
+nav ul a:hover{color:var(--lime)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 64px);display:flex;align-items:center;padding:60px 0}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.b1{background:var(--violet);top:5%;left:-8%}
+.b2{background:var(--pink);bottom:0;right:-6%;animation-delay:-4s}
+.b3{background:var(--cyan);top:30%;left:50%;width:260px;height:260px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(70px,-50px) scale(1.2)}}
+.hero .wrap{position:relative}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:.9rem;background:var(--panel)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-size:clamp(3rem,11vw,8rem);line-height:.95;letter-spacing:-.04em;margin:26px 0;font-weight:900}
+.grad{background:linear-gradient(90deg,var(--lime),var(--cyan),var(--violet),var(--pink),var(--lime));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.role{font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;min-height:1.7em}
+#typed{color:var(--lime);border-right:3px solid var(--lime);padding-right:3px}
+.lead{color:var(--muted);max-width:560px;margin:14px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{padding:13px 26px;border-radius:99px;font-weight:800;border:2px solid var(--lime);transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;justify-content:center}
+.btn.solid{background:var(--lime);color:#10130a}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(200,255,61,.28)}
+
+/* scrolling tech strip */
+.marquee{overflow:hidden;contain:paint;background:var(--lime);color:#10130a;font-weight:900;font-size:1.3rem;padding:14px 0;transform:rotate(-1.5deg) scale(1.02)}
+.track{display:flex;width:max-content;animation:scroll 28s linear infinite}
+.track span{white-space:nowrap;padding-right:12px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+h2{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:40px}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.stat b{display:block;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;color:var(--cyan)}
+.stat small{color:var(--muted)}
+.about-text{font-size:1.25rem;max-width:760px}
+
+/* project cards */
+.project{--accent:var(--lime);position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:40px;margin-bottom:28px;overflow:hidden;transition:border-color .3s,transform .3s}
+.project::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,80%) var(--y,0%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);pointer-events:none}
+.project:hover{border-color:var(--accent)}
+.project>*{position:relative}
+.tag{color:var(--accent);font-weight:800;font-size:.9rem}
+.project h3{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:8px 0 12px}
+.project p{color:var(--muted);margin-bottom:18px}
+.project ul{padding-left:20px}
+.project li{margin-bottom:10px}
+.project li::marker{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;list-style:none;padding:0!important}
+.chips li{margin:0;border:1px solid var(--line);border-radius:99px;padding:3px 13px;font-size:.85rem}
+.links{display:flex;flex-wrap:wrap;gap:22px;font-weight:800}
+.links a{border-bottom:3px solid var(--accent)}
+.links a:hover{color:var(--accent)}
+
+.shots{grid-column:1/-1;display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.shots a{flex:0 0 auto}
+.shots img{display:block;height:260px;width:auto;max-width:min(80vw,520px);object-fit:contain;border-radius:14px;border:1px solid var(--line)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s}
+.skill:hover{transform:translateY(-8px) rotate(-1deg)}
+.skill h3{margin-bottom:14px;color:var(--pink)}
+.skill .chips{margin:0}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(135deg,var(--violet),var(--pink));border-radius:32px;padding:70px 24px;color:#fff}
+.contact h2{margin-bottom:16px}
+.contact .btns{justify-content:center;margin-top:30px}
+.contact .btn{border-color:#fff;background:#fff;color:#1a1033}
+.contact .btn:hover{box-shadow:0 12px 30px rgba(255,255,255,.32)}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* subtle entrance animation that never leaves elements invisible */
+.reveal{opacity:1;transform:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.pre-enter{transform:translateY(24px)}
+
+@media (max-width:780px){
+  section{padding:70px 0}
+  nav ul{gap:16px;font-size:.85rem}
+  .logo{font-size:1.1rem}
+  .project{grid-template-columns:1fr;padding:26px;gap:20px}
+  .stats,.skills{grid-template-columns:1fr}
+}
+/* respect users who turn animations off */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal.pre-enter{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">SKJ<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="wrap">
+      <p class="badge"><span class="dot"></span> Open to internships</p>
+      <h1>Satyam<br><span class="grad">Kumar Jha</span></h1>
+      <p class="role">I build <span id="typed">full-stack apps</span></p>
+      <p class="lead">BTech Computer Science student specialising in AI/ML. I turn problem statements into working, deployed software.</p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="https://github.com/satyamjha4477" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track">
+    <span>React ✦ React Native ✦ FastAPI ✦ Node.js ✦ Express ✦ PostgreSQL ✦ Python ✦ Gemini API ✦</span>
+  </div></div>
+
+  <section id="about">
+    <div class="wrap reveal">
+      <h2>About <span class="grad">me</span></h2>
+      <p class="about-text">I learn by building. My projects span a mobile app, a college community platform and an AI-assisted supply dashboard. I am now strengthening my fundamentals in web development, DSA and AI/ML.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="96.62" data-decimals="2">96.62</b><small>PromptWars × TCU hackathon score</small></div>
+        <div class="stat"><b data-count="27" data-prefix="#">#27</b><small>Rank out of 742 on that leaderboard (9 Dec 2026)</small></div>
+        <div class="stat"><b data-count="3">3</b><small>Featured projects below</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2 class="reveal">Selected <span class="grad">work</span></h2>
+
+      <article class="project reveal" style="--accent:var(--lime)" data-shots="medicine" data-name="Medicine Supply Intelligence">
+        <div>
+          <span class="tag">AI + healthcare · Hackathon project</span>
+          <h3>Medicine Supply Intelligence</h3>
+          <p>Predicts medicine shortages, flags stock at risk of expiring and proposes transfers between facilities for authorised staff to approve. Runs on simulated data.</p>
+          <ul class="chips"><li>React</li><li>FastAPI</li><li>SQLite</li><li>Gemini API</li></ul>
+          <div class="links">
+            <a href="https://github.com/satyamjha4477/medicine-supply-ai" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </div>
+        <ul>
+          <li>Stockout forecasting with a damped trend model</li>
+          <li>Redistribution that respects expiry and transport limits</li>
+          <li>Role-based access and decision history</li>
+          <li>Plain-language explanations with a rule-based fallback</li>
+        </ul>
+      </article>
+
+      <article class="project reveal" style="--accent:var(--pink)" data-shots="campuspath" data-name="CampusPath">
+        <div>
+          <span class="tag">Community platform</span>
+          <h3>CampusPath</h3>
+          <p>A college-first community for sharing study material, interview preparation, internships and projects, and for connecting students, faculty and alumni.</p>
+          <ul class="chips"><li>React 19</li><li>Express</li><li>PostgreSQL</li><li>Drizzle ORM</li><li>Firebase Auth</li></ul>
+          <div class="links">
+            <a href="https://github.com/satyamjha4477/campus-path" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </div>
+        <ul>
+          <li>College verification for members</li>
+          <li>Feed with posts, comments, likes and saves</li>
+          <li>Direct messages and notifications</li>
+          <li>Reporting, blocking and an admin console</li>
+        </ul>
+      </article>
+
+      <article class="project reveal" style="--accent:var(--cyan)" data-shots="cineexplorer" data-name="CineExplorer">
+        <div>
+          <span class="tag">Mobile app</span>
+          <h3>CineExplorer</h3>
+          <p>A movie and TV discovery app for Android, with its own backend for accounts and saved lists.</p>
+          <ul class="chips"><li>React Native</li><li>Expo</li><li>Node.js</li><li>Prisma</li><li>PostgreSQL</li></ul>
+          <div class="links">
+            <a href="https://github.com/satyamjha4477/cineexplorer" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </div>
+        <ul>
+          <li>Search and trending titles from the TMDB API</li>
+          <li>Sign in with JWT authentication</li>
+          <li>Watchlist and viewing history</li>
+          <li>Built into an installable APK</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="reveal">My <span class="grad">toolbox</span></h2>
+      <div class="skills">
+        <div class="skill reveal"><h3>Used in projects</h3><ul class="chips"><li>React</li><li>React Native</li><li>Node.js</li><li>Express</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li></ul></div>
+        <div class="skill reveal"><h3>Currently learning</h3><ul class="chips"><li>Python</li><li>DSA in C</li><li>Web fundamentals</li><li>AI/ML</li></ul></div>
+        <div class="skill reveal"><h3>Tools</h3><ul class="chips"><li>Git &amp; GitHub</li><li>VS Code</li><li>Render</li><li>Neon</li><li>Expo EAS</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact reveal">
+      <h2>Let's work together</h2>
+      <p>I am looking for internships where I can build real things and learn fast.</p>
+      <div class="btns" id="contactLinks">
+        <a class="btn" href="https://github.com/satyamjha4477" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Satyam Kumar Jha</footer>
+
+<script>
+/* ===== FILL THESE IN. A button appears only for values that are not empty. ===== */
+const CONTACT = {
+  email: "satyamjha4477@gmail.com",
+  linkedin: "https://www.linkedin.com/in/satyam-kumar-jha-8264a7272/",
+  resume: ""
+};
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Contact buttons
+const box = document.getElementById("contactLinks");
+[["Email me", CONTACT.email && "mailto:" + CONTACT.email],
+ ["LinkedIn", CONTACT.linkedin],
+ ["Résumé", CONTACT.resume]].forEach(([label, href]) => {
+  if (!href) return;
+  const a = document.createElement("a");
+  a.className = "btn";
+  a.href = href;
+  a.textContent = label;
+  if (!href.startsWith("mailto:")) {
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
+  box.appendChild(a);
+});
+
+// Screenshots: loads screenshots/<project>-1, -2, -3 (.png or .jpg). Missing files are skipped.
+document.querySelectorAll("[data-shots]").forEach(card => {
+  const gallery = document.createElement("div");
+  gallery.className = "shots";
+  card.appendChild(gallery);
+  for (let n = 1; n <= 3; n++) {
+    const path = "screenshots/" + card.dataset.shots + "-" + n;
+    const link = document.createElement("a");
+    const img = document.createElement("img");
+    link.target = "_blank";
+    link.rel = "noopener";
+    img.alt = card.dataset.name + " screenshot " + n;
+    img.onload = () => { link.href = img.src; };
+    img.onerror = () => {
+      if (img.src.endsWith(".png")) { img.src = path + ".jpg"; return; }
+      link.remove();
+      if (!gallery.children.length) gallery.remove();
+    };
+    img.src = path + ".png";
+    link.appendChild(img);
+    gallery.appendChild(link);
+  }
+});
+
+// Duplicate the tech strip so it loops without a gap
+const track = document.getElementById("track");
+for (let i = 0; i < 3; i++) track.appendChild(track.firstElementChild.cloneNode(true));
+
+// Typewriter effect
+const words = ["full-stack apps", "mobile apps", "AI-powered tools"];
+const typed = document.getElementById("typed");
+let w = 0, c = words[0].length, deleting = true;
+function type() {
+  c += deleting ? -1 : 1;
+  typed.textContent = words[w].slice(0, c);
+  let wait = deleting ? 45 : 90;
+  if (!deleting && c === words[w].length) { deleting = true; wait = 1600; }
+  else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; wait = 300; }
+  setTimeout(type, wait);
+}
+if (!reduceMotion) setTimeout(type, 1600);
+
+// Count a number up from zero
+function countUp(el) {
+  const end = Number(el.dataset.count), dec = Number(el.dataset.decimals || 0);
+  const start = performance.now();
+  (function tick(now) {
+    const p = Math.min(Math.max((now - start) / 1200, 0), 1);
+    el.textContent = (el.dataset.prefix || "") + (end * p).toFixed(dec);
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
+}
+
+// Gentle entrance & count-up animation without ever hiding content
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const reveals = document.querySelectorAll(".reveal");
+  reveals.forEach(el => el.classList.add("pre-enter"));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove("pre-enter");
+      entry.target.querySelectorAll("[data-count]").forEach(countUp);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+}
+
+// Scroll progress bar
+const bar = document.getElementById("progress");
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+}, { passive: true });
+
+// Glow that follows the mouse on project cards
+document.querySelectorAll(".project").forEach(card => {
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--x", e.clientX - r.left + "px");
+    card.style.setProperty("--y", e.clientY - r.top + "px");
+  });
+});
+</script>
+</body>
+</html>
